@@ -40,6 +40,7 @@ daphne = "*"
 drf-link-header-pagination = "*"
 networkx = "*" # Avoid its dependencies (SciPy)
 django-push-notifications = {extras = ["wp"], version = "*"}
+django-anymail = {extras = ["resend"], version = "*"}
 
 [dev-packages]
 pre-commit = "*"
@@ -51,4 +52,4 @@ sphinx-rtd-theme = "*"
 sphinx-intl = "*"
 
 [requires]
-python_version = "3.15"
+python_version = "3.13"

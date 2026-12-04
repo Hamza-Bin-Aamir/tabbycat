@@ -103,8 +103,21 @@ CHANNEL_LAYERS = {
 # ==============================================================================
 # Email / SendGrid
 # ==============================================================================
+if environ.get('RESEND_API_KEY', ''):
+    SERVER_EMAIL = environ['DEFAULT_FROM_EMAIL']
+    DEFAULT_FROM_EMAIL = environ['DEFAULT_FROM_EMAIL']
+    EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+    ANYMAIL = {
+        'RESEND_API_KEY': environ['RESEND_API_KEY'],
+    }
+    MAILERS = {
+        'default': {
+            'BACKEND': 'anymail.backends.resend.EmailBackend',
+            'OPTIONS': {},
+        },
+    }
 
-if environ.get('EMAIL_HOST', ''):
+elif environ.get('EMAIL_HOST', ''):
     SERVER_EMAIL = environ['DEFAULT_FROM_EMAIL']
     DEFAULT_FROM_EMAIL = environ['DEFAULT_FROM_EMAIL']
     MAILERS = {
