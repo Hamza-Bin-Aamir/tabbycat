@@ -106,7 +106,6 @@ CHANNEL_LAYERS = {
 if environ.get('RESEND_API_KEY', ''):
     SERVER_EMAIL = environ['DEFAULT_FROM_EMAIL']
     DEFAULT_FROM_EMAIL = environ['DEFAULT_FROM_EMAIL']
-    EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
     ANYMAIL = {
         'RESEND_API_KEY': environ['RESEND_API_KEY'],
     }
