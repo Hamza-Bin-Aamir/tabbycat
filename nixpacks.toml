@@ -1,2 +1,15 @@
 [phases.setup]
-nixPkgs = ["python3", "nodejs_20", "postgresql"]
+nixPkgs = ["python313", "nodejs_20", "postgresql"]
+
+[phases.install]
+cmds = [
+  "python -m pip install pipenv",
+  "pipenv --python $(which python3) install --system --deploy",
+  "npm ci"
+]
+
+[phases.build]
+cmds = [
+  "npm run build",
+  "python manage.py collectstatic --noinput"
+]
